@@ -8,24 +8,9 @@ return {
       "echasnovski/mini.pick",
     },
     config = function()
-      vim.api.nvim_create_autocmd({ "BufDelete", "BufUnload", "BufWipeout" }, {
-        callback = function(args)
-          if not vim.api.nvim_buf_is_valid(args.buf) or vim.bo[args.buf].filetype ~= "markdown" then
-            return
-          end
-          vim.schedule(function()
-            if not require("livepreview").is_running() then
-              return
-            end
-            local has_md = vim.iter(vim.api.nvim_list_bufs()):any(function(buf)
-              return vim.api.nvim_buf_is_valid(buf) and vim.bo[buf].filetype == "markdown"
-            end)
-            if not has_md then
-              require("livepreview").close()
-            end
-          end)
-        end,
-      })
+      -- webroot = folder file yang di-preview, jadi URL selalu valid berapa pun cwd-nya
+      require("livepreview.config").set({ dynamic_root = true })
+      require("Hpipone.preview").setup()
     end,
   },
   {

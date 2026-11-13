@@ -1,28 +1,21 @@
--- return {
---   "iamcco/markdown-preview.nvim",
---   cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
---   ft = { "markdown" },
---   build = function() vim.fn["mkdp#util#install"]() end,
---   keys = {
---   { "<leader>mp", ":MarkdownPreviewToggle<CR>", desc = "Open Markdown Preview" },
---   },
--- }
-
+-- Preview .md/.markdown via mdkite.nvim: mermaid/flowchart support, live update via SSE,
+-- dan satu tab browser yang di-reuse (takeover mode) — bukan tab basi tiap start.
+-- Preview .html/.adoc/.svg tetap dipegang live-preview.nvim (lihat lua/plugins/init.lua);
+-- routing antara keduanya ada di lua/Hpipone/preview.lua.
 return {
-  "selimacerbas/markdown-preview.nvim",
-  dependencies = { "selimacerbas/live-server.nvim" },
-  config = function()
-    require("markdown_preview").setup({
-      -- all optional; sane defaults shown
-      instance_mode = "takeover", -- "takeover" (one tab) or "multi" (tab per instance)
-      port = 0, -- 0 = auto (8421 for takeover, OS-assigned for multi)
-      open_browser = true,
-      default_theme = "light", -- "dark" or "light";
-      debounce_ms = 300,
-    })
-  end,
-  keys = {
-    { "<leader>mp", ":MarkdownPreview<CR>", desc = "Open Markdown Preview" },
-    { "<leader>mS", ":MarkdownPreviewStop<CR>", desc = "Stop Markdown Preview" },
+  {
+    "selimacerbas/mdkite.nvim",
+    dependencies = { "selimacerbas/kitehost.nvim" },
+    ft = "markdown",
+    config = function()
+      -- instance_mode "takeover" = satu server, satu tab browser yang dipakai ulang;
+      -- port 0 = auto (8421 untuk takeover, biar gak bentrok sama port 5500 live-preview)
+      require("mdkite").setup({
+        instance_mode = "takeover",
+        port = 0,
+        open_browser = true,
+        default_theme = "dark",
+      })
+    end,
   },
 }

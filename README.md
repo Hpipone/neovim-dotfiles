@@ -160,6 +160,7 @@ Expected output: an info icon and a powerline arrow.
 
 ## Changes
 
+- Live preview dipecah dua jalur lewat `<leader>p` (`lua/Hpipone/preview.lua`): `.md`/`.markdown` pakai `mdkite.nvim` (mermaid/flowchart penuh, SSE live update, satu tab browser yang di-reuse via takeover mode), sedangkan `.html`/`.adoc`/`.svg` tetap pakai `live-preview.nvim` (server lama ditutup dulu, preview ikut ditutup saat buffer file itu dihapus). Riset perbandingannya: `docs/research-md-preview.md`.
 - Notifications, picker, and lazygit use Snacks.
 - Python DAP uses `python3` unless Mason provides `debugpy`.
 - ESLint linting detects flat config and legacy `.eslintrc` files.
@@ -170,6 +171,7 @@ Expected output: an info icon and a powerline arrow.
 
 Removed:
 
+- `lua/plugins/markdown-preview.lua` versi lama (selimacerbas/mdkite di nama repo lama `markdown-preview.nvim`: tab browser basi, tidak dukung HTML biasa) — diganti kembali sebagai `selimacerbas/mdkite.nvim` di nama repo baru, khusus jalur `.md` (takeover mode menyelesaikan masalah tab; HTML tidak lagi jadi tanggung jawabnya)
 - `nvim-notify`
 - Telescope keymaps
 - ToggleTerm lazygit wrapper
