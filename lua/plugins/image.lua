@@ -1,18 +1,18 @@
--- Render image di Neovim lewat kitty graphics protocol.
--- Terminal: kitty di dalam tmux, jadi tmux butuh `set -g allow-passthrough on`
--- (tmux >= 3.3; sudah ditambahkan ke ~/.tmux.conf).
--- processor magick_cli menerima ImageMagick v6/v7; mesin ini punya GraphicsMagick
--- (convert/identify) yang menjalankan perintah yang sama (identify -format, convert x png:out).
 return {
   {
     "3rd/image.nvim",
-    -- rock `magick` tidak dipakai (processor = magick_cli); mencegah build gagal
     build = false,
-    -- harus siap sebelum buffer pertama dibaca; VeryLazy melewatkan hijack
-    -- saat nvim dibuka langsung dengan file gambar sebagai argumen
-    lazy = false,
+    ft = { "markdown", "vimwiki", "asciidoc", "adoc", "norg", "rst", "typst" },
+    event = {
+      "BufWinEnter *.png",
+      "BufWinEnter *.jpg",
+      "BufWinEnter *.jpeg",
+      "BufWinEnter *.gif",
+      "BufWinEnter *.webp",
+      "BufWinEnter *.avif",
+    },
     opts = {
-      backend = "kitty",
+      backend = "sixel",
       processor = "magick_cli",
       integrations = {
         markdown = {
@@ -59,8 +59,8 @@ return {
       kitty_direct_chunk_size = 4096,
       window_overlap_clear_enabled = false,
       window_overlap_clear_ft_ignore = { "cmp_menu", "cmp_docs", "snacks_notif", "scrollview", "scrollview_sign" },
-      editor_only_render_when_focused = false,
-      tmux_show_only_in_active_window = false,
+      editor_only_render_when_focused = true,
+      tmux_show_only_in_active_window = true,
       hijack_file_patterns = { "*.png", "*.jpg", "*.jpeg", "*.gif", "*.webp", "*.avif" },
     },
   },
